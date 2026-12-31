@@ -43,10 +43,27 @@ def test_yaml_config(tmp_path):
           - name: A
             url: https://a.example/rss
             voice: v1
+            speaker: speaker1
           - name: B
             url: https://b.example/rss
     """))
     cfg = parse_args(["--config", str(yml)])
     assert len(cfg.feeds) == 2
     assert cfg.feeds[0].voice == "v1"
+    assert cfg.feeds[0].speaker == "speaker1"
     assert cfg.feeds[1].voice == "en_US-amy-medium"
+    assert cfg.feeds[1].speaker is None
+
+
+def test_cli_single_feed_with_speaker(tmp_path):
+    cfg = parse_args([
+        "--feed-url", "https://x.example/rss",
+        "--feed-name", "X",
+        "--output-dir", str(tmp_path),
+        "--url-root", "https://p.example/",
+        "--voice", "v1",
+        "--speaker", "speaker1",
+    ])
+    assert len(cfg.feeds) == 1
+    assert cfg.feeds[0].voice == "v1"
+    assert cfg.feeds[0].speaker == "speaker1"

@@ -13,6 +13,7 @@ class FeedConfig:
     name: str
     url: str
     voice: str = "en_US-amy-medium"
+    speaker: str | None = None
     description: str | None = None
     author: str | None = None
     image_url: str | None = None
@@ -56,6 +57,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--url-root", help="Public base URL where output_dir is served")
     p.add_argument("--tts-endpoint", default="http://localhost:8080")
     p.add_argument("--voice", default="en_US-amy-medium")
+    p.add_argument("--speaker", help="Piper speaker name (for multispeaker voices)")
     p.add_argument("--description")
     p.add_argument("--author")
     p.add_argument("--image-url")
@@ -149,6 +151,7 @@ def parse_args(argv: list[str] | None = None) -> AppConfig:
         name=args.feed_name,
         url=args.feed_url,
         voice=args.voice,
+        speaker=args.speaker,
         description=args.description,
         author=args.author,
         image_url=args.image_url,
@@ -181,6 +184,7 @@ def _from_yaml(path: Path) -> AppConfig:
             name=f["name"],
             url=f["url"],
             voice=f.get("voice", "en_US-amy-medium"),
+            speaker=f.get("speaker"),
             description=f.get("description"),
             author=f.get("author"),
             image_url=f.get("image_url"),

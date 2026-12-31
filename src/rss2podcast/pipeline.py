@@ -56,7 +56,7 @@ def process_feed(app: AppConfig, feed_cfg: FeedConfig) -> None:
     new_entries = [(i, e) for i, e in enumerate(entries) if not state.has(e.guid)]
     log.info("[%s] %d entries in feed, %d new to fetch", feed_cfg.name, len(entries), len(new_entries))
 
-    tts = TTSClient(app.tts_endpoint, feed_cfg.voice)
+    tts = TTSClient(app.tts_endpoint, feed_cfg.voice, feed_cfg.speaker)
 
     new_count = 0
     for idx, entry in new_entries:

@@ -13,7 +13,8 @@ feeds:
 
   - name: Ars Technica
     url: https://feeds.arstechnica.com/arstechnica/index
-    voice: en_US-amy-medium
+    voice: en_US-arctic-medium
+    speaker: slt  # optional: multispeaker Piper voice speaker name
     description: Ars Technica articles, narrated by Piper TTS
     author: Ars Technica
     prune_xpath:
@@ -24,7 +25,8 @@ feeds:
 
   - name: Hackaday
     url: https://hackaday.com/blog/feed/
-    voice: en_US-amy-medium
+    voice: en_US-arctic-medium
+    speaker: clb  # optional: multispeaker Piper voice speaker name
     description: Hackaday articles, narrated by Piper TTS
     author: Hackaday
     # Remove author bio and tag/category sidebars before extraction
