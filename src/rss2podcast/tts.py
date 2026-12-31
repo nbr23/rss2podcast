@@ -8,9 +8,10 @@ import requests
 
 
 class TTSClient:
-    def __init__(self, endpoint: str, voice: str, timeout: int = 600):
+    def __init__(self, endpoint: str, voice: str, speaker: str | None = None, timeout: int = 600):
         self.endpoint = endpoint.rstrip("/")
         self.voice = voice
+        self.speaker = speaker
         self.timeout = timeout
 
     def synthesize_to_file(self, text: str, dest: Path) -> None:
@@ -20,6 +21,8 @@ class TTSClient:
             "speed": 1.0,
             "outputFormat": "mp3",
         }
+        if self.speaker is not None:
+            payload["speaker"] = self.speaker
         dest.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=".tts-", suffix=".mp3.tmp")
         os.close(fd)

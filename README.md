@@ -88,6 +88,7 @@ Designed to run as a cron / scheduled job. Re-runs are idempotent — entries al
 |---|---|---|
 | `--tts-endpoint URL` | `http://localhost:8080` | gopipertts base URL |
 | `--voice MODEL` | `en_US-amy-medium` | Piper voice model name |
+| `--speaker NAME` | — | Piper speaker name (for multispeaker voices) |
 
 ### Feed metadata
 
@@ -163,7 +164,8 @@ feeds:
     url: https://...     # required
 
     # TTS
-    voice: en_US-amy-medium   # default: en_US-amy-medium
+    voice: en_US-arctic-medium   # default: en_US-amy-medium; use a multispeaker voice to enable speaker
+    speaker: slt                 # optional: Piper speaker name for multispeaker voices (e.g. 'slt' for en_US-arctic-medium)
 
     # Feed metadata
     description: "..."
